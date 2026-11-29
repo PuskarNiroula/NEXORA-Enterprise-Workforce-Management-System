@@ -37,7 +37,7 @@ public class JwtHelper(IConfiguration configuration) : IJwtTokenGenerator
             issuer,
             audience,
             claims,
-            expires: DateTime.UtcNow.AddHours(1),
+            expires: DateTime.UtcNow.AddHours(12),
             signingCredentials: credentials
         );
 
