@@ -42,5 +42,17 @@ public class DepartmentService(IDepartmentRepository repository):IDepartmentServ
        
         await repository.UpdateAsync(dto);
     }
+
+    public async Task<DepartmentDto> GetDepartmentByIdAsync(Guid departmentId)
+    {
+        var dep = await repository.GetDepartmentByIdAsync(departmentId);
+        return new DepartmentDto
+        {
+            DepartmentId = departmentId,
+            Name = dep.Name,
+        };
+        
+
+    }
     
 }

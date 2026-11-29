@@ -20,7 +20,7 @@ async function getDepartments() {
             </tr>
         `;
 
-        const response = await fetch(`${API_BASE_URL}Index`, {
+        const response = await fetch(`${API_BASE_URL}`, {
             method: "GET",
             headers: {
                 "Accept": "application/json"
@@ -116,7 +116,7 @@ function renderDepartments(searchValue = "") {
 
                 <td>
                     <div class="department-actions">
-                        <a href="/Departments/Edit/${encodeURIComponent(id)}"
+                        <a href="/Department/Edit/${encodeURIComponent(id)}"
                            class="btn-action btn-edit">
                             <span>✎</span>
                             Edit
@@ -170,7 +170,7 @@ async function activateDepartment(id) {
         });
 
         const response = await fetch(
-            `${API_BASE_URL}Activate/${encodeURIComponent(id)}`,
+            `${API_BASE_URL}${encodeURIComponent(id)}/activate`,
             {
                 method: "PATCH",
                 headers: {
@@ -229,7 +229,7 @@ async function deactivateDepartment(id) {
         });
 
         const response = await fetch(
-            `${API_BASE_URL}Deactivate/${encodeURIComponent(id)}`,
+            `${API_BASE_URL}${encodeURIComponent(id)}/deactivate`,
             {
                 method: "PATCH",
                 headers: {

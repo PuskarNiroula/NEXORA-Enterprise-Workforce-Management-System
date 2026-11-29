@@ -12,4 +12,6 @@ public interface IDepartmentRepository
     public Task<bool> UpdateAsync(DepartmentUpdateDto dto);
     public Task<Department?> GetDepartmentByNameAsync(string name,Guid? id=null);
     
+    public Task<Department> GetDepartmentByIdAsync(Guid departmentId);
+    
 }

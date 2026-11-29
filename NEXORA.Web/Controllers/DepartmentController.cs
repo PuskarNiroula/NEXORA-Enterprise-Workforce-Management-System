@@ -15,5 +15,10 @@ public class DepartmentController:Controller
     {
         return View();
     }
-    
+
+    [HttpGet]
+    public IActionResult Edit(Guid departmentId)
+    {
+        return View();
+    }
 }

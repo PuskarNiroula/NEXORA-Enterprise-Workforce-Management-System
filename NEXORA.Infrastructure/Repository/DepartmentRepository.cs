@@ -83,4 +83,12 @@ public class DepartmentRepository(ApplicationDbContext context) : IDepartmentRep
 
         return await query.FirstOrDefaultAsync();
     }
+
+    public async Task<Department> GetDepartmentByIdAsync(Guid departmentId)
+    {
+        var dep = await context.Departments.FindAsync(departmentId);
+
+        return dep ?? throw new DepartmentNotFoundException(departmentId.ToString());
+
+    }
 }

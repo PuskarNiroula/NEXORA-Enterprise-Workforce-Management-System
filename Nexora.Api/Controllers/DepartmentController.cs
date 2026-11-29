@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Nexora.Api.ViewModel;
@@ -5,96 +6,83 @@ using NEXORA.Application.Dto.Department;
 using NEXORA.Application.Interfaces.ServiceInterfaces;
 
 namespace Nexora.Api.Controllers;
+
 [ApiController]
 [Authorize]
-[Route("api/[controller]/[action]")]
-public class DepartmentController(IDepartmentService service):ControllerBase
+[Route("api/department")]
+public class DepartmentController(IDepartmentService service) : ControllerBase
 {
-    public async Task<IActionResult> Index()
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
     {
-        try
-        {
-         var departments=await service.GetAllDepartmentsAsync();
-         var vms = departments.Select(d => new DepartmentViewModel
-         {
-             DepartmentId = d.DepartmentId,
-             Name = d.Name,
-             Status = d.Status,
-         }).ToList();
+        var departments = await service.GetAllDepartmentsAsync();
 
-         return Ok(vms);
-        }
-        catch (Exception ex)
+        var vms = departments.Select(d => new DepartmentViewModel
         {
-            return BadRequest(ex.Message);
-        }
+            DepartmentId = d.DepartmentId,
+            Name = d.Name,
+            Status = d.Status
+        }).ToList();
+
+        return Ok(vms);
     }
 
-    [HttpPatch("{departmentId}")]
-    public async Task<IActionResult> Activate(Guid departmentId)
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> GetById(Guid id)
     {
-        try
-        {
-            await service.ActivateDepartment(departmentId);
-            return Ok("Department activated successfully");
-            
+        var department = await service.GetDepartmentByIdAsync(id);
 
-        }
-        catch (Exception ex)
+        var vm = new DepartmentViewModel
         {
-            return StatusCode(500, ex.Message);
-        }
-    }
-    [HttpPatch("{departmentId}")]
-    public async Task<IActionResult> Deactivate(Guid departmentId)
-    {
-        try
-        {
-            await service.DeactivateDepartment(departmentId);
-            return Ok("Department deactivated successfully");
-            
+            DepartmentId = department.DepartmentId,
+            Name = department.Name,
+            Status = department.Status
+        };
 
-        }
-        catch (Exception ex)
-        {
-            return StatusCode(500, ex.Message);
-        }
+        return Ok(vm);
     }
 
     [HttpPost]
-    public async Task<IActionResult> Store(DepartmentCreateDto dto)
+    public async Task<IActionResult> Create([FromBody] DepartmentCreateDto dto)
     {
-        try
-        {
-            await service.CreateDepartmentAsync(dto);
-            return Ok("Department created successfully");
-        }
-        catch (Exception ex)
-        {
-            return BadRequest(ex.Message);
-        }
-        
-    }  
-    [HttpPut("{departmentId}")]
-    public async Task<IActionResult> Update(Guid id,string name)
-    {
-        try
-        {
-            var dto = new DepartmentUpdateDto
-            {
-                Name = name,
-                DepartmentId = id
-            };
-            await service.UpdateDepartmentAsync(dto);
-            return Ok("Department created successfully");
-        }
-        catch (Exception ex)
-        {
-            return BadRequest(ex.Message);
-        }
-        
+        await service.CreateDepartmentAsync(dto);
+
+        return Ok("Department created successfully");
     }
-    
+
+    [HttpPut("{id:guid}/update")]
+    public async Task<IActionResult> Update(Guid id, [FromBody] DepartmentUpdateDto dto)
+    {
+        if(dto.DepartmentId != id)
+            return StatusCode(500,"Something went wrong");
+        try
+        {
+
+            await service.UpdateDepartmentAsync(dto);
+
+            return Ok("Department updated successfully");
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [HttpPatch("{id:guid}/activate")]
+    public async Task<IActionResult> Activate(Guid id)
+    {
+        await service.ActivateDepartment(id);
+
+        return Ok("Department activated successfully");
+    }
+
+    [HttpPatch("{id:guid}/deactivate")]
+    public async Task<IActionResult> Deactivate(Guid id)
+    {
+        await service.DeactivateDepartment(id);
+
+        return Ok("Department deactivated successfully");
+    }
     
     
 }
