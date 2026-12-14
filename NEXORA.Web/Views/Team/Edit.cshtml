@@ -1,0 +1,82 @@
+
+@{
+    ViewData["Title"] = "Edit Department";
+    var departmentId = ViewContext.RouteData.Values["id"];
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/form.css" asp-append-version="true" />
+}
+
+<div class="create-page">
+
+    <div class="create-page-header">
+        <div>
+            <h2 class="create-page-title">Edit Department</h2>
+            <p class="create-page-description">
+                Update the department information.
+            </p>
+        </div>
+
+        <a asp-controller="Department" asp-action="Index" class="btn-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Back to Departments
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <h3 class="form-card-title">Department Information</h3>
+            <p class="form-card-subtitle">
+                Update the department details below.
+            </p>
+        </div>
+
+        <form id="departmentEditForm">
+
+            <input type="hidden" id="departmentId" value="@departmentId" />
+
+            <div class="form-body">
+
+                <div class="form-group">
+                    <label for="departmentName" class="form-label">
+                        Department Name
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="departmentName"
+                           name="name"
+                           class="form-input"
+                           placeholder="e.g. Human Resources"
+                           autocomplete="off"
+                           required />
+
+                    <span id="departmentNameError" class="form-error"></span>
+                </div>
+
+                <div id="formMessage" class="form-message" role="alert"></div>
+
+            </div>
+
+            <div class="form-card-footer">
+                <a asp-controller="Department"
+                   asp-action="Index"
+                   class="btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" id="updateDepartmentButton" class="btn-create">
+                    <i class="bi bi-check-circle"></i>
+                    Update Department
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Department/edit.js" asp-append-version="true"></script>
+}

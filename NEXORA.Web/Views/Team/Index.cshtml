@@ -1,0 +1,101 @@
+```cshtml
+@{
+    ViewData["Title"] = "Teams";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/css/Team.css" />
+}
+
+<div class="index-page">
+
+    <div class="index-page-header">
+
+        <div class="index-page-heading">
+            <h2 class="index-page-title">
+                Team Management
+            </h2>
+
+            <p class="index-page-description">
+                Manage and organize teams across your organization.
+            </p>
+        </div>
+
+        <div class="index-page-actions">
+            <a href="/Team/Create" class="btn-create">
+                <span class="btn-plus">+</span>
+                Create Team
+            </a>
+        </div>
+
+    </div>
+
+    <div class="index-card">
+
+        <div class="index-card-header">
+
+            <div class="index-card-heading">
+                <h3 class="index-card-title">
+                    All Teams
+                </h3>
+
+                <span class="index-card-subtitle">
+                    View and manage your organization's teams
+                </span>
+            </div>
+
+            <div class="index-search">
+                <span class="index-search-icon">⌕</span>
+
+                <input type="text"
+                       id="teamSearch"
+                       placeholder="Search teams..." />
+            </div>
+
+        </div>
+
+        <div class="index-table-wrapper">
+
+            <table class="index-table">
+
+                <thead class="table-head">
+                    <tr>
+                        <th class="col-id">SN</th>
+                        <th>Team Name</th>
+                        <th>Department</th>
+                        <th class="col-status">Status</th>
+                        <th class="col-actions">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="teamTableBody">
+                    <tr>
+                        <td colspan="5">
+                            <div class="index-loading">
+                                <div class="loading-spinner"></div>
+                                <span>Loading teams...</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="index-card-footer">
+
+            <span>
+                Showing <strong id="visibleCount">0</strong> teams
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/Team/teams.js"></script>
+}
+```
