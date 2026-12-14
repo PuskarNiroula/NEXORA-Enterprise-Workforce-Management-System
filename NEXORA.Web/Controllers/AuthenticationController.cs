@@ -10,11 +10,5 @@ namespace NEXORA.Controllers
         {
             return View("Login");
         }
-
-        [HttpPost]
-        public IActionResult Login(string email, string password)
-        {
-            return View("Login");
-        }
     }
 }
