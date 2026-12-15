@@ -12,8 +12,8 @@ using NEXORA.Infrastructure.Data;
 namespace NEXORA.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261128081128_UserAndEmployee")]
-    partial class UserAndEmployee
+    [Migration("20261214142908_TeamMigration")]
+    partial class TeamMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -267,6 +267,38 @@ namespace NEXORA.Infrastructure.Migrations
                     b.ToTable("employees", (string)null);
                 });
 
+            modelBuilder.Entity("NEXORA.Domain.Entities.Team", b =>
+                {
+                    b.Property<int>("TeamId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TeamId"));
+
+                    b.Property<Guid>("DepartmentId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("department_id");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name");
+
+                    b.Property<int>("Status")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1)
+                        .HasColumnName("status");
+
+                    b.HasKey("TeamId")
+                        .HasName("team_id");
+
+                    b.HasIndex("DepartmentId");
+
+                    b.ToTable("team", (string)null);
+                });
+
             modelBuilder.Entity("NEXORA.Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -461,6 +493,17 @@ namespace NEXORA.Infrastructure.Migrations
                     b.Navigation("Department");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("NEXORA.Domain.Entities.Team", b =>
+                {
+                    b.HasOne("NEXORA.Domain.Entities.Department", "Department")
+                        .WithMany()
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Department");
                 });
 #pragma warning restore 612, 618
         }

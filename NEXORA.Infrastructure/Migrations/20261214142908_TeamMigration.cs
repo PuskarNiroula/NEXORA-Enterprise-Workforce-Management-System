@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace NEXORA.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class UserAndEmployee : Migration
+    public partial class TeamMigration : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -100,6 +100,27 @@ namespace NEXORA.Infrastructure.Migrations
                         column: x => x.RoleId,
                         principalTable: "AspNetRoles",
                         principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "team",
+                columns: table => new
+                {
+                    TeamId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    name = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    department_id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    status = table.Column<int>(type: "int", nullable: false, defaultValue: 1)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("team_id", x => x.TeamId);
+                    table.ForeignKey(
+                        name: "FK_team_department_department_id",
+                        column: x => x.department_id,
+                        principalTable: "department",
+                        principalColumn: "department_id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -270,6 +291,11 @@ namespace NEXORA.Infrastructure.Migrations
                 filter: "[user_id] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_team_department_id",
+                table: "team",
+                column: "department_id");
+
+            migrationBuilder.CreateIndex(
                 name: "EmailIndex",
                 table: "Users",
                 column: "normalized_email");
@@ -302,6 +328,9 @@ namespace NEXORA.Infrastructure.Migrations
 
             migrationBuilder.DropTable(
                 name: "employees");
+
+            migrationBuilder.DropTable(
+                name: "team");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");

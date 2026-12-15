@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace NEXORA.Controllers;
 
+[Authorize]
 public class HomeController:Controller
 {
 
