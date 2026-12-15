@@ -19,7 +19,7 @@ public class PositionController:Controller
         return View();
     }
     
-    [HttpGet("{positionId}/edit")]
+    [HttpGet("edit/{positionId}")]
     public IActionResult Edit(int positionId)
     {
         return View();

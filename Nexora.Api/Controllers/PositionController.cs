@@ -44,7 +44,7 @@ public class PositionController(IPositionService service):ControllerBase
         
     }
 
-    [HttpPut("update")]
+    [HttpPut("{positionId}/update")]
     public async Task<IActionResult> Update(int positionId, PositionUpdateDto dto) {
         try {
             if(positionId < 1 ||dto.PositionId != positionId )
@@ -80,6 +80,22 @@ public class PositionController(IPositionService service):ControllerBase
 
         }
         catch (Exception e) {
+            return BadRequest(e.Message);
+        }
+    }
+
+    [HttpGet("{id}/get")]
+    public async Task<IActionResult> GetPositionById(int id)
+    {
+        try
+        {
+            if (id < 1) throw new Exception("Invalid position id");
+            var position = await service.GetPositionById(id);
+            return Ok(position);
+
+        }
+        catch (Exception e)
+        {
             return BadRequest(e.Message);
         }
     }

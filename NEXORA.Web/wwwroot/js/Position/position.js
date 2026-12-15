@@ -125,7 +125,7 @@ function renderDesignations(searchValue = "") {
 
                 <td>
                     <div class="index-actions">
-                        <a href="/Designation/Edit/${encodeURIComponent(id)}"
+                        <a href="/designations/edit/${encodeURIComponent(id)}"
                            class="btn-action btn-edit">
                             <span>✎</span>
                             Edit
