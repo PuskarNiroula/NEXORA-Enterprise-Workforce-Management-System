@@ -9,7 +9,7 @@ namespace Nexora.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api/team/[action]")]
-public class TeamController(ITeamService service):Controller
+public class TeamController(ITeamService service):ControllerBase
 {
 
     public async Task<IActionResult> Index()

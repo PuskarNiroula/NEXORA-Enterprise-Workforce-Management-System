@@ -1,0 +1,95 @@
+
+@{
+    ViewData["Title"] = "Edit Designation";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/form.css" asp-append-version="true" />
+}
+
+<div class="create-page">
+
+    <div class="create-page-header">
+        <div>
+            <h2 class="create-page-title">Edit Designation</h2>
+            <p class="create-page-description">
+                Update designation information in your organization.
+            </p>
+        </div>
+
+        <a asp-controller="Designation" asp-action="Index" class="btn-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Back to Designations
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <h3 class="form-card-title">Designation Information</h3>
+            <p class="form-card-subtitle">
+                Update the designation details below.
+            </p>
+        </div>
+
+        <form id="designationEditForm">
+
+            <input type="hidden" id="designationId" name="positionId" value="@ViewBag.PositionId" />
+
+            <div class="form-body">
+
+                <div class="form-group">
+                    <label for="designationName" class="form-label">
+                        Designation Name
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="designationName"
+                           name="name"
+                           class="form-input"
+                           placeholder="e.g. Software Developer"
+                           autocomplete="off"
+                           required />
+
+                    <span id="designationNameError" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="designationDescription" class="form-label">
+                        Description
+                    </label>
+
+                    <textarea id="designationDescription"
+                              name="description"
+                              class="form-input"
+                              placeholder="Enter designation description..."
+                              rows="4"></textarea>
+                </div>
+
+                <div id="formMessage" class="form-message" role="alert"></div>
+
+            </div>
+
+            <div class="form-card-footer">
+
+                <a asp-controller="Designation"
+                   asp-action="Index"
+                   class="btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" id="updateDesignationButton" class="btn-create">
+                    <i class="bi bi-check-circle"></i>
+                    Update Designation
+                </button>
+
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Position/edit.js" asp-append-version="true"></script>
+}
