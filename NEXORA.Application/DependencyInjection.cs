@@ -13,8 +13,9 @@ public static class DependencyInjection
     {
         services.AddScoped<IAuthenticationService,AuthenticationService>();
         services.AddScoped<IDepartmentService,DepartmentService>();
-
         services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+        services.AddScoped<ITeamService, TeamService>();
+            
 
         return services;
     }

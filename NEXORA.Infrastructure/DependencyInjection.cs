@@ -23,6 +23,7 @@ public static class DependencyInjection
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IJwtTokenGenerator, JwtHelper>();
         services.AddScoped<IDepartmentRepository,DepartmentRepository>();
+        services.AddScoped<ITeamRepository,TeamRepository>();
 
         return services;
     }

@@ -1,0 +1,95 @@
+@{
+    ViewData["Title"] = "Create Team";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/form.css" asp-append-version="true" />
+}
+
+<div class="create-page">
+
+    <div class="create-page-header">
+        <div>
+            <h2 class="create-page-title">Create Team</h2>
+            <p class="create-page-description">
+                Add a new team to your organization.
+            </p>
+        </div>
+
+        <a asp-controller="Team" asp-action="Index" class="btn-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Back to Teams
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <h3 class="form-card-title">Team Information</h3>
+            <p class="form-card-subtitle">
+                Select a department and enter the team details below.
+            </p>
+        </div>
+
+        <form id="teamCreateForm">
+
+            <div class="form-body">
+
+                <div class="form-group">
+                    <label for="departmentId" class="form-label">
+                        Department
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <select id="departmentId"
+                            name="departmentId"
+                            class="form-input"
+                            required>
+                        <option value="">Select Department</option>
+                    </select>
+
+                    <span id="departmentIdError" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="teamName" class="form-label">
+                        Team Name
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="teamName"
+                           name="name"
+                           class="form-input"
+                           placeholder="e.g. Software Development"
+                           autocomplete="off"
+                           required />
+
+                    <span id="teamNameError" class="form-error"></span>
+                </div>
+
+                <div id="formMessage" class="form-message" role="alert"></div>
+
+            </div>
+
+            <div class="form-card-footer">
+                <a asp-controller="Team"
+                   asp-action="Index"
+                   class="btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" id="createTeamButton" class="btn-create">
+                    <i class="bi bi-plus-circle"></i>
+                    Create Team
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Team/teamHelper.js" asp-append-version="true"></script>
+    <script src="~/js/Team/create.js" asp-append-version="true"></script>
+}
