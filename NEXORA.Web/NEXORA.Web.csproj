@@ -15,6 +15,9 @@
 
     <ItemGroup>
       <AdditionalFiles Include="Views\Home\Login.cshtml" />
+      <AdditionalFiles Include="Views\Position\Create.cshtml" />
+      <AdditionalFiles Include="Views\Position\Edit.cshtml" />
+      <AdditionalFiles Include="Views\Position\Index.cshtml" />
     </ItemGroup>
 
   
