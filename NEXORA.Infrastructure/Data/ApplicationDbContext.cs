@@ -13,6 +13,9 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Employee> Employees { get; set; }
     public DbSet<Team> Teams { get; set; }
     public DbSet<Position> Positions { get; set; }
+    public DbSet<Permission> Permissions => Set<Permission>();
+
+    public DbSet<RolePermissionDbModel> RolePermissions => Set<RolePermissionDbModel>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
