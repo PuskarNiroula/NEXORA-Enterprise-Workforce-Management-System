@@ -69,25 +69,19 @@ public class PositionRepository(ApplicationDbContext context):IPositionRepositor
 
     public async Task ActivatePosition(int positionId)
     {
-        //trying to catch the DbUpdateConcurrencyException for test Case
-        var position = new Position()
-        {
-            Status = PositionStatusEnum.Active,
-            PositionId = positionId,
-        };
-        context.Positions.Update(position);
+        var position = await context.Positions.FindAsync(positionId);
+        if(position == null)
+            throw new KeyNotFoundException("Position not found");
+        position.Status = PositionStatusEnum.Active;
         await context.SaveChangesAsync();
     }
 
     public async Task DeactivatePosition(int positionId)
     {
-        //trying to catch the DbUpdateConcurrencyException for test Case
-        var position = new Position()
-        {
-            Status = PositionStatusEnum.Inactive,
-            PositionId = positionId,
-        };
-        context.Positions.Update(position);
+       var position = await context.Positions.FindAsync(positionId);
+       if(position == null)
+           throw new KeyNotFoundException("Position not found");
+       position.Status = PositionStatusEnum.Inactive;
         await context.SaveChangesAsync();
     }
 }
