@@ -3,7 +3,7 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
-using NEXORA.Application.Interfaces;
+using NEXORA.Application.Interfaces.ServiceInterfaces;
 
 namespace NEXORA.Infrastructure.Security;
 
@@ -36,7 +36,7 @@ public class JwtHelper(IConfiguration configuration) : IJwtTokenGenerator
             issuer,
             audience,
             claims,
-            expires: DateTime.UtcNow.AddHours(1),
+            expires: DateTime.UtcNow.AddHours(12),
             signingCredentials: credentials
         );
 

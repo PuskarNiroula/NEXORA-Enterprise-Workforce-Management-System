@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
-using NEXORA.Application.Interfaces;
+using NEXORA.Application.Interfaces.ServiceInterfaces;
 using NEXORA.Application.Services;
 using NEXORA.Domain.Entities;
 
@@ -12,8 +12,11 @@ public static class DependencyInjection
         this IServiceCollection services)
     {
         services.AddScoped<IAuthenticationService,AuthenticationService>();
-
+        services.AddScoped<IDepartmentService,DepartmentService>();
         services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+        services.AddScoped<ITeamService, TeamService>();
+        services.AddScoped<IPositionService, PositionService>();
+            
 
         return services;
     }
