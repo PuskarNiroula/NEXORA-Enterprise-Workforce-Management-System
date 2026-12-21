@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -20,7 +21,7 @@ public static class IdentitySeeder
             .GetRequiredService<UserManager<UserDbModel>>();
 
         var roleManager = scope.ServiceProvider
-            .GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+            .GetRequiredService<RoleManager<RoleDbModel>>();
 
         const string roleName = "SuperAdmin";
         const string username = "SuperAdmin";
@@ -29,7 +30,10 @@ public static class IdentitySeeder
         if (!await roleManager.RoleExistsAsync(roleName))
         {
             await roleManager.CreateAsync(
-                new IdentityRole<Guid>(roleName)
+                new RoleDbModel
+                {
+                    Name = roleName
+                }
             );
         }
 

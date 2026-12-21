@@ -1,0 +1,95 @@
+@{
+    ViewData["Title"] = "Roles";
+}
+
+<div class="index-page">
+
+    <div class="index-page-header">
+
+        <div class="index-page-heading">
+            <h2 class="index-page-title">
+                Role Management
+            </h2>
+
+            <p class="index-page-description">
+                Manage and organize roles across your organization.
+            </p>
+        </div>
+
+        <div class="index-page-actions">
+            <a href="/roles/create" class="btn-create">
+                <span class="btn-plus">+</span>
+                Create Role
+            </a>
+        </div>
+
+    </div>
+
+    <div class="index-card">
+
+        <div class="index-card-header">
+
+            <div class="index-card-heading">
+                <h3 class="index-card-title">
+                    All Roles
+                </h3>
+
+                <span class="index-card-subtitle">
+                    View and manage your organization's roles
+                </span>
+            </div>
+
+            <div class="index-search">
+                <span class="index-search-icon">⌕</span>
+
+                <input type="text"
+                       id="roleSearch"
+                       placeholder="Search roles..." />
+            </div>
+
+        </div>
+
+        <div class="index-table-wrapper">
+
+            <table class="index-table">
+
+                <thead class="table-head">
+                    <tr>
+                        <th class="col-id">SN</th>
+                        <th>Role Name</th>
+                        <th>Description</th>
+                        <th class="col-status">Status</th>
+                        <th class="col-actions">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="roleTableBody">
+                    <tr>
+                        <td colspan="5">
+                            <div class="index-loading">
+                                <div class="loading-spinner"></div>
+                                <span>Loading roles...</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="index-card-footer">
+
+            <span>
+                Showing <strong id="visibleCount">0</strong> roles
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/Role/role.js"></script>
+}
