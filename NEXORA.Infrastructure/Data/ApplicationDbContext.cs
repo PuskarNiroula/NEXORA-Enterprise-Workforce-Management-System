@@ -7,7 +7,7 @@ using NEXORA.Infrastructure.Models;
 namespace NEXORA.Infrastructure.Data;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-    : IdentityDbContext<UserDbModel, IdentityRole<Guid>, Guid>(options)
+    : IdentityDbContext<UserDbModel,RoleDbModel, Guid>(options)
 {
     public DbSet<Department> Departments { get; set; }
     public DbSet<Employee> Employees { get; set; }

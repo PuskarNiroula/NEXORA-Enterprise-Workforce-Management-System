@@ -16,6 +16,7 @@ public static class DependencyInjection
         services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
         services.AddScoped<ITeamService, TeamService>();
         services.AddScoped<IPositionService, PositionService>();
+        services.AddScoped<IRoleService, RoleService>();
             
 
         return services;
