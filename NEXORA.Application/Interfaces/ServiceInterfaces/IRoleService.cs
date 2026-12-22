@@ -1,3 +1,4 @@
+using NEXORA.Application.Dto;
 using NEXORA.Application.Dto.Role;
 using NEXORA.Domain.Entities;
 
@@ -7,6 +8,11 @@ public interface IRoleService
 {
     
     public Task<List<RoleDto>> GetAllRoles();
+    
+    public Task CreateRole(RoleCreateDto dto);
+    public Task<Role> GetRoleById(string id);
+    public Task UpdateRole(RoleUpdateDto dto);
+
     
     
 }

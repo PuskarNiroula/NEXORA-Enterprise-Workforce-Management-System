@@ -3,6 +3,7 @@ using NEXORA.Application.Dto.Role;
 using NEXORA.Application.Interfaces.RepositoryInterfaces;
 using NEXORA.Domain.Entities;
 using NEXORA.Infrastructure.Data;
+using NEXORA.Infrastructure.Models;
 
 namespace NEXORA.Infrastructure.Repository;
 
@@ -39,23 +40,60 @@ public class RoleRepository(ApplicationDbContext context):IRoleRepository
             };
     }
 
-    public Task CreateRoleAsync(RoleDto dto)
+    public async Task CreateRoleAsync(RoleCreateDto dto)
     {
-        throw new NotImplementedException();
+        var role =await context.Roles.
+            Where(x=>x.NormalizedName == dto.NormalizedName)
+            .FirstOrDefaultAsync();
+        
+        if (role != null) throw new Exception("Role Already Exists");
+
+        var roleDbModel = new RoleDbModel
+        {
+            Name = dto.Name,
+            NormalizedName = dto.NormalizedName,
+            Description = dto.Description,
+            IsActive = true,
+            IsDefault = false
+        };
+        context.Roles.Add(roleDbModel);
+        await context.SaveChangesAsync();
+
     }
 
-    public Task UpdateRoleAsync(RoleDto dto)
+    public async Task UpdateRoleAsync(RoleUpdateDto dto)
     {
-        throw new NotImplementedException();
+        var role = context.Roles.FirstOrDefault(n => n.Id.ToString() == dto.Id);
+        if(role == null) throw new Exception("Role Not Found");
+        var duplicateRole = await context.Roles.
+            Where(x=>x.NormalizedName == dto.NormalizedName).
+            Where(x=>x.Id.ToString() != dto.Id.ToString()).
+            FirstOrDefaultAsync();
+        if (duplicateRole != null) throw new Exception("Role Already Exists");
+        
+        role.Name = dto.Name;
+        role.NormalizedName = dto.NormalizedName;
+        role.Description = dto.Description;
+        
+        await context.SaveChangesAsync();
+        
     }
 
-    public Task ActivateRoleAsync(string id)
+    public async Task ActivateRoleAsync(string id)
     {
-        throw new NotImplementedException();
+        var role  = context.Roles.FirstOrDefault(n => n.Id.ToString() == id);
+        if (role == null) throw new Exception("Role Not Found");
+        role.IsActive = true;
+         await context.SaveChangesAsync();
     }
 
-    public Task DeactivateRoleAsync(string id)
+    public async Task DeactivateRoleAsync(string id)
     {
-        throw new NotImplementedException();
+        var role  = context.Roles.FirstOrDefault(n => n.Id.ToString() == id);
+        if (role == null) throw new Exception("Role Not Found");
+        role.IsActive=false;
+        await context.SaveChangesAsync();
     }
+    
+    
 }

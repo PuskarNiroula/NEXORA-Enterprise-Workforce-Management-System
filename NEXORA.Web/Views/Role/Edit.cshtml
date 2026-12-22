@@ -1,0 +1,97 @@
+
+@{
+    ViewData["Title"] = "Edit Role";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/form.css" asp-append-version="true" />
+}
+
+<div class="create-page">
+
+    <div class="create-page-header">
+        <div>
+            <h2 class="create-page-title">Edit Role</h2>
+            <p class="create-page-description">
+                Update the role information in your organization.
+            </p>
+        </div>
+
+        <a asp-controller="Role" asp-action="Index" class="btn-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Back to Roles
+        </a>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+            <h3 class="form-card-title">Role Information</h3>
+            <p class="form-card-subtitle">
+                Update the role details below.
+            </p>
+        </div>
+
+        <form id="roleEditForm">
+
+
+            <div class="form-body">
+
+                <div class="form-group">
+                    <label for="roleName" class="form-label">
+                        Role Name
+                        <span class="required-mark">*</span>
+                    </label>
+
+                    <input type="text"
+                           id="roleName"
+                           name="name"
+                           class="form-input"
+                           placeholder="e.g. HR Manager"
+                           autocomplete="off"
+                           value=""
+                           required />
+
+                    <span id="roleNameError" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="description" class="form-label">
+                        Description
+                        <span class="text-muted">(Optional)</span>
+                    </label>
+
+                    <textarea id="description"
+                              name="description"
+                              class="form-input"
+                              rows="4"
+                              placeholder="Enter a brief description of this role..."
+                              autocomplete="off"></textarea>
+
+                    <span id="descriptionError" class="form-error"></span>
+                </div>
+
+                <div id="formMessage" class="form-message" role="alert"></div>
+
+            </div>
+
+            <div class="form-card-footer">
+                <a asp-controller="Role"
+                   asp-action="Index"
+                   class="btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" id="updateRoleButton" class="btn-create">
+                    <i class="bi bi-check-circle"></i>
+                    Update Role
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/Role/edit.js" asp-append-version="true"></script>
+}
