@@ -1,0 +1,87 @@
+@{
+    ViewData["Title"] = "Manage Permissions";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/permission.css" asp-append-version="true" />
+}
+
+<div class="permission-page">
+
+    <div class="permission-page-header">
+        <div>
+            <h2 class="permission-page-title">Manage Permissions</h2>
+            <p class="permission-page-description">
+                Configure access and permissions for this role.
+            </p>
+        </div>
+
+        <a href="/roles" class="btn-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Back to Roles
+        </a>
+    </div>
+
+    <div class="permission-role-card">
+        <div class="permission-role-icon">
+            <i class="bi bi-shield-lock"></i>
+        </div>
+
+        <div class="permission-role-info">
+            <span class="permission-role-label">CONFIGURING ROLE</span>
+            <h3 id="roleTitle">Loading role...</h3>
+            <p id="roleDescription">Loading role information...</p>
+        </div>
+
+        <div class="permission-summary">
+            <span class="permission-summary-label">Selected Permissions</span>
+            <strong id="selectedCount">0 / 0</strong>
+        </div>
+    </div>
+
+    <div class="permission-content">
+
+        <div class="permission-section-header">
+            <div>
+                <h3>Module Permissions</h3>
+                <p>Select the actions this role is allowed to perform.</p>
+            </div>
+
+            <button type="button" id="clearPermissions" class="btn-clear-permissions">
+                <i class="bi bi-x-circle"></i>
+                Clear All
+            </button>
+        </div>
+
+        <div id="permissionModules" class="permission-modules">
+            <div class="permission-loading">
+                <div class="loading-spinner"></div>
+                Loading permissions...
+            </div>
+        </div>
+
+        <div class="permission-footer">
+            <div class="permission-footer-info">
+                <i class="bi bi-info-circle"></i>
+                <span>Only selected permissions will be assigned to this role.</span>
+            </div>
+
+            <div class="permission-footer-actions">
+                <a href="/roles" class="btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="button" id="updatePermissionsButton" class="btn-create">
+                    <i class="bi bi-check-circle"></i>
+                    Update Permissions
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/Role/permissions.js" asp-append-version="true"></script>
+}

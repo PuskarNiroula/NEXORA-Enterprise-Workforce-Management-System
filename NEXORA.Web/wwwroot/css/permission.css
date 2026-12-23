@@ -1,0 +1,348 @@
+
+.permission-page {
+    padding: 24px;
+}
+
+.permission-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 16px;
+}
+
+.permission-page-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.permission-page-description {
+    color: #7b8494;
+    font-size: 14px;
+    margin: 0;
+}
+
+.permission-role-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 24px;
+    background: #fff;
+    border: 1px solid #e5e9f0;
+    border-radius: 10px;
+    margin-bottom: 24px;
+}
+
+.permission-role-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    color: #5265b8;
+    border-radius: 10px;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.permission-role-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.permission-role-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #818ba0;
+}
+
+.permission-role-info h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 4px 0;
+    color: #263247;
+}
+
+.permission-role-info p {
+    font-size: 13px;
+    color: #8992a1;
+    margin: 0;
+}
+
+.permission-summary {
+    text-align: right;
+    padding-left: 20px;
+    border-left: 1px solid #e9edf3;
+}
+
+.permission-summary-label {
+    display: block;
+    font-size: 12px;
+    color: #8992a1;
+    margin-bottom: 5px;
+}
+
+.permission-summary strong {
+    font-size: 21px;
+    color: #5265b8;
+}
+
+.permission-content {
+    background: #fff;
+    border: 1px solid #e5e9f0;
+    border-radius: 10px;
+    padding: 24px;
+}
+
+.permission-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.permission-section-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #263247;
+    margin: 0 0 5px;
+}
+
+.permission-section-header p {
+    color: #8992a1;
+    font-size: 13px;
+    margin: 0;
+}
+
+.btn-clear-permissions {
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: #6b7280;
+    padding: 8px 13px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-clear-permissions:hover {
+    background: #fff1f2;
+    color: #dc3545;
+    border-color: #fecdd3;
+}
+
+.permission-modules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.permission-module-card {
+    border: 1px solid #e5e9f0;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.permission-module-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 17px;
+    background: #f8f9fc;
+    border-bottom: 1px solid #e9edf3;
+}
+
+.permission-module-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.permission-module-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e9edff;
+    color: #5265b8;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.permission-module-heading h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #303b50;
+    margin: 0;
+}
+
+.permission-module-heading span {
+    display: block;
+    font-size: 11px;
+    color: #929aaa;
+    margin-top: 3px;
+}
+
+.permission-select-all {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #65718a;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.permission-list {
+    padding: 5px 17px;
+}
+
+.permission-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0f2f6;
+    gap: 12px;
+}
+
+.permission-item:last-child {
+    border-bottom: none;
+}
+
+.permission-item-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3e495c;
+}
+
+.permission-item-info span {
+    display: block;
+    font-size: 11px;
+    color: #9aa2af;
+    margin-top: 3px;
+}
+
+.permission-checkbox {
+    width: 17px;
+    height: 17px;
+    accent-color: #5265b8;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.permission-footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f4;
+}
+
+.permission-footer-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8992a1;
+    font-size: 12px;
+}
+
+.permission-footer-info i {
+    color: #5265b8;
+    font-size: 15px;
+}
+
+.permission-loading {
+    padding: 35px;
+    text-align: center;
+    color: #8992a1;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+    .permission-modules {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .permission-page {
+        padding: 12px;
+    }
+
+    .permission-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .permission-role-card {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .permission-summary {
+        width: 100%;
+        text-align: left;
+        padding: 12px 0 0;
+        border-left: none;
+        border-top: 1px solid #e9edf3;
+    }
+
+    .permission-content {
+        padding: 15px;
+    }
+
+    .permission-section-header {
+        align-items: flex-start;
+    }
+}
+.permission-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #edf0f4;
+}
+
+.permission-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.permission-footer-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.permission-footer-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .permission-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .permission-footer-actions {
+        width: 100%;
+    }
+
+    .permission-footer-actions button,
+    .permission-footer-actions a {
+        flex: 1;
+        text-align: center;
+        justify-content: center;
+    }
+}

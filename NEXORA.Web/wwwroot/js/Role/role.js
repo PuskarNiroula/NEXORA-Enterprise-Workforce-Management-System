@@ -77,30 +77,39 @@ document.addEventListener("DOMContentLoaded", () => {
                 </span>
     </td>
 
-    <td class="col-actions">
-        <div class="action-buttons">
-            ${!(role.isDefault ?? role.IsDefault) ? `
-                        <a href="/roles/edit/${encodeURIComponent(role.id ?? role.Id)}"
-                           class="btn-edit">
-                            Edit
-                        </a>
-                    ` : ""}
+ <td class="col-actions">
+    <div class="action-buttons">
 
-            ${isActive ? `
-                        <button type="button"
-                                class="btn-deactivate"
-                                onclick="deactivateRole('${escapeHtml(role.id ?? role.Id)}')">
-                            Deactivate
-                        </button>
-                    ` : `
-                        <button type="button"
-                                class="btn-activate"
-                                onclick="activateRole('${escapeHtml(role.id ?? role.Id)}')">
-                            Activate
-                        </button>
-                    `}
-        </div>
-    </td>
+        <a href="/roles/permissions/${encodeURIComponent(role.id ?? role.Id)}"
+           class="btn-permissions"
+           title="Manage Permissions">
+            <i class="bi bi-shield-lock"></i>
+            Permissions
+        </a>
+
+        ${!(role.isDefault ?? role.IsDefault) ? `
+            <a href="/roles/edit/${encodeURIComponent(role.id ?? role.Id)}"
+               class="btn-edit">
+                Edit
+            </a>
+        ` : ""}
+
+        ${isActive ? `
+            <button type="button"
+                    class="btn-deactivate"
+                    onclick="deactivateRole('${escapeHtml(role.id ?? role.Id)}')">
+                Deactivate
+            </button>
+        ` : `
+            <button type="button"
+                    class="btn-activate"
+                    onclick="activateRole('${escapeHtml(role.id ?? role.Id)}')">
+                Activate
+            </button>
+        `}
+
+    </div>
+</td>
         `;
 
             tableBody.appendChild(row);

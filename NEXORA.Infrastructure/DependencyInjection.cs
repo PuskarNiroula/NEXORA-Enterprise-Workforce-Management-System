@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using NEXORA.Application.Interfaces;
 using NEXORA.Application.Interfaces.RepositoryInterfaces;
 using NEXORA.Application.Interfaces.ServiceInterfaces;
 using NEXORA.Infrastructure.Data;
 using NEXORA.Infrastructure.Repository;
+using NEXORA.Infrastructure.Repository.UnitOfWork;
 using NEXORA.Infrastructure.Security;
 
 namespace NEXORA.Infrastructure;
@@ -26,6 +28,8 @@ public static class DependencyInjection
         services.AddScoped<ITeamRepository,TeamRepository>();
         services.AddScoped<IPositionRepository,PositionRepository>();
         services.AddScoped<IRoleRepository,RoleRepository>();
+        services.AddScoped<IPermissionRepository,PermissionRepository>();
+        services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         return services;
     }
