@@ -68,6 +68,137 @@ public static class IdentitySeeder
             await userManager.AddToRoleAsync(user, roleName);
         }
 
+        await SeedUsersAsync(userManager);
+
         await DepartmentSeeder.SeedAsync(context);
+    }
+
+    private static async Task SeedUsersAsync(UserManager<User> userManager)
+    {
+        var users = new List<User>
+        {
+            new()
+            {
+                UserName = "john.doe",
+                FullName = "John Doe",
+                Email = "john.doe@nexora.local",
+                EmailConfirmed = true,
+                IsActive = true,
+                MustChangePassword = true,
+                CreatedAt = DateTimeOffset.UtcNow
+            },
+            new()
+            {
+                UserName = "jane.smith",
+                FullName = "Jane Smith",
+                Email = "jane.smith@nexora.local",
+                EmailConfirmed = true,
+                IsActive = true,
+                MustChangePassword = true,
+                CreatedAt = DateTimeOffset.UtcNow
+            },
+            new()
+            {
+                UserName = "alex.wilson",
+                FullName = "Alex Wilson",
+                Email = "alex.wilson@nexora.local",
+                EmailConfirmed = true,
+                IsActive = true,
+                MustChangePassword = true,
+                CreatedAt = DateTimeOffset.UtcNow
+            },
+            new()
+            {
+                UserName = "sarah.johnson",
+                FullName = "Sarah Johnson",
+                Email = "sarah.johnson@nexora.local",
+                EmailConfirmed = true,
+                IsActive = true,
+                MustChangePassword = true,
+                CreatedAt = DateTimeOffset.UtcNow
+            },
+            new()
+            {
+                UserName = "david.brown",
+                FullName = "David Brown",
+                Email = "david.brown@nexora.local",
+                EmailConfirmed = true,
+                IsActive = true,
+                MustChangePassword = true,
+                CreatedAt = DateTimeOffset.UtcNow
+            },
+            new()
+            {
+                UserName = "emma.davis",
+                FullName = "Emma Davis",
+                Email = "emma.davis@nexora.local",
+                EmailConfirmed = true,
+                IsActive = true,
+                MustChangePassword = true,
+                CreatedAt = DateTimeOffset.UtcNow
+            },
+            new()
+            {
+                UserName = "michael.clark",
+                FullName = "Michael Clark",
+                Email = "michael.clark@nexora.local",
+                EmailConfirmed = true,
+                IsActive = true,
+                MustChangePassword = true,
+                CreatedAt = DateTimeOffset.UtcNow
+            },
+            new()
+            {
+                UserName = "olivia.miller",
+                FullName = "Olivia Miller",
+                Email = "olivia.miller@nexora.local",
+                EmailConfirmed = true,
+                IsActive = true,
+                MustChangePassword = true,
+                CreatedAt = DateTimeOffset.UtcNow
+            },
+            new()
+            {
+                UserName = "daniel.moore",
+                FullName = "Daniel Moore",
+                Email = "daniel.moore@nexora.local",
+                EmailConfirmed = true,
+                IsActive = true,
+                MustChangePassword = true,
+                CreatedAt = DateTimeOffset.UtcNow
+            },
+            new()
+            {
+                UserName = "sophia.taylor",
+                FullName = "Sophia Taylor",
+                Email = "sophia.taylor@nexora.local",
+                EmailConfirmed = true,
+                IsActive = true,
+                MustChangePassword = true,
+                CreatedAt = DateTimeOffset.UtcNow
+            }
+        };
+
+        foreach (var sampleUser in users)
+        {
+            var existingUser = await userManager.FindByNameAsync(
+                sampleUser.UserName!
+            );
+
+            if (existingUser != null)
+                continue;
+
+            var result = await userManager.CreateAsync(
+                sampleUser,
+                "User@12345"
+            );
+
+            if (!result.Succeeded)
+            {
+                throw new Exception(
+                    string.Join(", ", result.Errors.Select(x => x.Description))
+                );
+            }
+        }
     }
 }
