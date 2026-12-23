@@ -1,9 +1,16 @@
+using Microsoft.AspNetCore.Identity;
+
 namespace NEXORA.Domain.Entities;
 
-public class User
+public class User : IdentityUser<Guid>
 {
-    public Guid Id { get; set; }
-    public string FullName{get;set;}
-    public string Email { get; set; }
-    public string PasswordHash { get; set; }
+    public string FullName { get; set; } = string.Empty;
+
+    public bool IsActive { get; set; } = true;
+
+    public bool MustChangePassword { get; set; } = true;
+
+    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
+
+    public DateTimeOffset? UpdatedAt { get; set; }
 }

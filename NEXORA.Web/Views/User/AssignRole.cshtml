@@ -1,0 +1,86 @@
+
+@{
+    ViewData["Title"] = "Assign Role";
+    var userId = ViewBag.UserId;
+    var userName = ViewBag.UserName;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/css/User.css" />
+}
+
+<div class="index-page">
+
+    <div class="index-page-header">
+        <div class="index-page-heading">
+            <h2 class="index-page-title">
+                Assign Role
+            </h2>
+
+            <p class="index-page-description">
+                Manage roles assigned to this user.
+            </p>
+        </div>
+
+        <div class="index-page-actions">
+            <a href="/User/Index" class="btn-create">
+                Back to Users
+            </a>
+        </div>
+    </div>
+
+    <div class="assign-role-card">
+
+        <div class="assign-role-header">
+            <div class="user-avatar user-avatar-large">
+                @(string.IsNullOrEmpty(userName) ? "U" : userName.Substring(0, 1).ToUpper())
+            </div>
+
+            <div>
+                <h3>@userName</h3>
+                <p>Select one or more roles for this user.</p>
+            </div>
+        </div>
+
+        <form id="assignRoleForm">
+
+            <input type="hidden" id="userId" value="@userId" />
+
+            <div class="assign-role-section">
+
+                <label class="assign-role-label">
+                    Available Roles
+                </label>
+
+                <div id="rolesContainer" class="roles-container">
+                    <div class="index-loading">
+                        <div class="loading-spinner"></div>
+                        <span>Loading roles...</span>
+                    </div>
+                </div>
+
+                <span class="assign-role-hint">
+                    You can select multiple roles. Super Administrator must be assigned exclusively.
+                </span>
+
+            </div>
+
+            <div class="assign-role-footer">
+                <a href="/User/Index" class="btn-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn-create">
+                    Save Roles
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/User/assign-role.js"></script>
+}

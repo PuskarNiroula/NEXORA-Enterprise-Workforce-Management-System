@@ -15,4 +15,8 @@
       <ProjectReference Include="..\NEXORA.Domain\NEXORA.Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Reference Include="Microsoft.Extensions.Identity.Stores" />
+    </ItemGroup>
+
 </Project>

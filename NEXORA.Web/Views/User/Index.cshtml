@@ -1,0 +1,96 @@
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="/css/user.css" />
+}
+
+<div class="index-page">
+
+    <div class="index-page-header">
+        <div class="index-page-heading">
+            <h2 class="index-page-title">
+                User Management
+            </h2>
+
+            <p class="index-page-description">
+                Manage users and assign roles across your organization.
+            </p>
+        </div>
+
+        <div class="index-page-actions">
+            <a href="/User/Create" class="btn-create">
+                <span class="btn-plus">+</span>
+                Create User
+            </a>
+        </div>
+    </div>
+
+    <div class="index-card">
+
+        <div class="index-card-header">
+
+            <div class="index-card-heading">
+                <h3 class="index-card-title">
+                    All Users
+                </h3>
+
+                <span class="index-card-subtitle">
+                    View and manage your organization's users
+                </span>
+            </div>
+
+            <div class="index-search">
+                <span class="index-search-icon">⌕</span>
+
+                <input type="text"
+                       id="userSearch"
+                       placeholder="Search users..." />
+            </div>
+
+        </div>
+
+        <div class="index-table-wrapper">
+
+            <table class="index-table">
+
+                <thead class="table-head">
+                    <tr>
+                        <th class="col-id">SN</th>
+                        <th>User Name</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                        <th class="col-actions">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="userTableBody">
+                    <tr>
+                        <td colspan="5">
+                            <div class="index-loading">
+                                <div class="loading-spinner"></div>
+                                <span>Loading users...</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="index-card-footer">
+            <span>
+                Showing <strong id="visibleCount">0</strong> users
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/User/user.js"></script>
+}

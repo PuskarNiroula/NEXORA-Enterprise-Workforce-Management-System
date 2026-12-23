@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Identity;
-using NEXORA.Application.Interfaces;
 using NEXORA.Application.Interfaces.RepositoryInterfaces;
 using NEXORA.Application.Interfaces.ServiceInterfaces;
 using NEXORA.Domain.Entities;
@@ -28,7 +27,7 @@ public class AuthenticationService(
             {
                 return jwtTokenGenerator.GenerateToken(
                     user.Id,
-                    user.Email,
+                    user.Email!,
                     user.FullName
                 );
 
