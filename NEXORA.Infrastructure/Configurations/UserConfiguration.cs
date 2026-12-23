@@ -1,16 +1,15 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using NEXORA.Infrastructure.Models;
+using NEXORA.Domain.Entities;
 
 namespace NEXORA.Infrastructure.Configurations;
 
-public class UserConfiguration:IEntityTypeConfiguration<UserDbModel>
+public class UserConfiguration:IEntityTypeConfiguration<User>
 {
-    public void Configure(EntityTypeBuilder<UserDbModel> entity)
+    public void Configure(EntityTypeBuilder<User> entity)
     {
        
             entity.ToTable("Users");
-
             entity.Property(x => x.Id).HasColumnName("user_id");
             entity.Property(x => x.UserName).HasColumnName("username");
             entity.Property(x => x.NormalizedUserName).HasColumnName("normalized_username");

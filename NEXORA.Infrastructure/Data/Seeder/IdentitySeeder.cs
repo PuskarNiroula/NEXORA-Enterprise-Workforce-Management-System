@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using NEXORA.Domain.Entities;
 using NEXORA.Infrastructure.Models;
 
 namespace NEXORA.Infrastructure.Data.Seeder;
@@ -18,7 +19,7 @@ public static class IdentitySeeder
         await context.Database.MigrateAsync();
 
         var userManager = scope.ServiceProvider
-            .GetRequiredService<UserManager<UserDbModel>>();
+            .GetRequiredService<UserManager<User>>();
 
         var roleManager = scope.ServiceProvider
             .GetRequiredService<RoleManager<RoleDbModel>>();
@@ -41,7 +42,7 @@ public static class IdentitySeeder
 
         if (user == null)
         {
-            user = new UserDbModel
+            user = new User
             {
                 UserName = username,
                 FullName = "Super Administrator",

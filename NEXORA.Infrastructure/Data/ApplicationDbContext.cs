@@ -1,4 +1,3 @@
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using NEXORA.Domain.Entities;
@@ -7,7 +6,7 @@ using NEXORA.Infrastructure.Models;
 namespace NEXORA.Infrastructure.Data;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
-    : IdentityDbContext<UserDbModel,RoleDbModel, Guid>(options)
+    : IdentityDbContext<User,RoleDbModel, Guid>(options)
 {
     public DbSet<Department> Departments { get; set; }
     public DbSet<Employee> Employees { get; set; }
