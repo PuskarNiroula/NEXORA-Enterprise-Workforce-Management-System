@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.FileProviders;
+using Nexora.Api.Authorization;
 using NEXORA.Application;
 using NEXORA.Controllers;
 using NEXORA.Infrastructure;
@@ -27,7 +29,9 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/login";
     options.Cookie.Name = "NEXORA.Auth";
 });
-
+builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
+builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
+builder.Services.AddAuthorization();
 var app = builder.Build();
 
 var webRoot = Path.GetFullPath(
