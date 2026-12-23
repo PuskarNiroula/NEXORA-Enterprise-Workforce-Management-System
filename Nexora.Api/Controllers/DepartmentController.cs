@@ -1,9 +1,11 @@
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Nexora.Api.Authorization;
 using Nexora.Api.ViewModel;
 using NEXORA.Application.Dto.Department;
 using NEXORA.Application.Interfaces.ServiceInterfaces;
+using NEXORA.Domain.Constants.Permissions;
 
 namespace Nexora.Api.Controllers;
 
@@ -13,6 +15,8 @@ namespace Nexora.Api.Controllers;
 public class DepartmentController(IDepartmentService service) : ControllerBase
 {
     [HttpGet]
+
+    [HasPermission(DepartmentPermissions.View)]
     public async Task<IActionResult> GetAll()
     {
         var departments = await service.GetAllDepartmentsAsync();
