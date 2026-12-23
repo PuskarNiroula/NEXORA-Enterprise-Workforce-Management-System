@@ -11,7 +11,6 @@ public class RoleRepository(ApplicationDbContext context):IRoleRepository
 {
     public async Task<List<Role>> GetAllRoleAsync()
     {
-
         var roles= await context.Roles.ToListAsync();
         return roles.Select(n => new Role
         {
@@ -94,6 +93,41 @@ public class RoleRepository(ApplicationDbContext context):IRoleRepository
         role.IsActive=false;
         await context.SaveChangesAsync();
     }
-    
-    
+
+    public async Task<List<Permission>> GetAllPermissionsAsync(string roleId)
+    {
+        var id = Guid.Parse(roleId);
+        return await context.RolePermissions.
+            Where(x => x.RoleId == id).Include(x => x.Permission)
+            .Select(x => x.Permission).ToListAsync();
+        
+    }
+
+    public async Task RemoveAllPermissionsAsync(string roleId)
+    {
+        await context.RolePermissions.Where(x => x.RoleId == Guid.Parse(roleId)).ExecuteDeleteAsync();
+    }
+
+    public async Task AssignPermissionToRole(string roleId, string permissionId)
+    {
+        var rolePermission = new RolePermissionDbModel
+        {
+            RoleId = Guid.Parse(roleId),
+            PermissionId = Guid.Parse(permissionId)
+        };
+       await context.RolePermissions.AddAsync(rolePermission);
+    }
+
+    public async Task<Role> GetSuperAdmin()
+    {
+        var role= await context.Roles.
+            Where(role=>role.NormalizedName == "SUPERADMIN").FirstAsync()??throw new Exception("Role Not Found");
+        return new Role
+        {
+            Id = role.Id.ToString(),
+            Name = role.Name,
+            NormalizedName = role.NormalizedName,
+            Description = role.Description,
+        };
+    }
 }

@@ -68,4 +68,38 @@ public class RoleController(IRoleService service):ControllerBase
         }
         
     }
+
+    [HttpGet("permissions/{id}")]
+    public async Task<IActionResult> GetPermissions(string id)
+    {
+        try
+        {
+            var permissions = await service.GetAllPermission(id);
+            return Ok(permissions);
+        }catch(Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [HttpPut("permissions/{roleId}/update")]
+    public async Task<IActionResult> UpdatePermissions([FromBody] PermissionUpdateRequestModel model)
+    {
+        try
+        {
+            var dto = new PermissionUpdateDto();
+            dto.Id = model.RoleId;
+            dto.Permissions = model.Permissions;
+            await service.UpdatePermission(dto);
+            return Ok();
+            
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+        
+    }
+    
+    
 }

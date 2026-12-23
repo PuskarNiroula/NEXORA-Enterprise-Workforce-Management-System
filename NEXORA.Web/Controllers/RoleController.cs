@@ -25,5 +25,10 @@ public class RoleController : Controller
     {
         return View();
     }
-    
+
+    [Route("permissions/{id}")]
+    public IActionResult ManagePermission(string id)
+    {
+        return View();
+    }
 }
