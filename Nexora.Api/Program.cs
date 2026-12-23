@@ -4,6 +4,7 @@ using Microsoft.Extensions.FileProviders;
 using Nexora.Api.Authorization;
 using NEXORA.Application;
 using NEXORA.Controllers;
+using NEXORA.Domain.Entities;
 using NEXORA.Infrastructure;
 using NEXORA.Infrastructure.Data;
 using NEXORA.Infrastructure.Data.Seeder;
@@ -19,7 +20,7 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 builder.Services
-    .AddIdentity<UserDbModel, RoleDbModel>()
+    .AddIdentity<User,RoleDbModel>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
 
