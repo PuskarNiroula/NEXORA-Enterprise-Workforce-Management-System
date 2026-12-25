@@ -21,6 +21,10 @@
       <AdditionalFiles Include="Views\Role\Edit.cshtml" />
     </ItemGroup>
 
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="wwwroot\Employee\create.js" />
+    </ItemGroup>
+
   
 
 </Project>

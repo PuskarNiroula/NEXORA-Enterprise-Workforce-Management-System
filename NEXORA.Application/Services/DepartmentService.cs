@@ -19,6 +19,18 @@ public class DepartmentService(IDepartmentRepository repository):IDepartmentServ
         }).ToList();
     }
 
+    public async Task<List<DepartmentDto>> GetAllActiveDepartmentsAsync()
+    {
+        var deps =await repository.GetAllActiveAsync();
+
+        return deps.Select(s => new DepartmentDto
+        {
+            DepartmentId = s.DepartmentId,
+            Name = s.Name,
+            Status = s.Status
+        }).ToList();
+    }
+
     public async Task<bool> ActivateDepartment(Guid departmentId)
     {
         return await repository.Activate(departmentId);

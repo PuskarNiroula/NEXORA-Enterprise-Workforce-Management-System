@@ -15,6 +15,13 @@ public class DepartmentRepository(ApplicationDbContext context) : IDepartmentRep
         return await context.Departments.ToListAsync();
     }
 
+    public async Task<List<Department>> GetAllActiveAsync()
+    {
+        return await context.Departments.
+            Where(x => x.Status == DepartmentStatusEnum.Active)
+            .ToListAsync();
+    }
+
     public async Task<bool> Activate(Guid id)
     {
         var department = await context.Departments.FindAsync(id);
