@@ -42,4 +42,22 @@ public class EmployeeRepository(ApplicationDbContext context):IEmployeeRepositor
     {
         return await context.Employees.Where(x => x.UserId==Guid.Parse(userId)).FirstOrDefaultAsync();
     }
+
+    public async Task UpdateEmployee(EmployeeUpdateDto dto)
+    {
+        var employee = await context.Employees.FindAsync(dto.EmployeeId);
+        employee.FullName = dto.FullName;
+        employee.WorkEmail = dto.WorkEmail;
+        employee.PersonalEmail = dto.PersonalEmail;
+        employee.Gender = dto.Gender;
+        employee.DOB = dto.Dob;
+        employee.EmployeeCode = dto.EmployeeCode;
+        
+        if(dto.PhotoPath != null)
+            employee.Image = dto.PhotoPath;
+        
+        await context.SaveChangesAsync();
+        
+
+    }
 }

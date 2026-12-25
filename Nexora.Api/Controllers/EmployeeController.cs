@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Nexora.Api.RequestModel;
+using Nexora.Api.RequestModel.Employee;
 using NEXORA.Application.Dto.Employee;
 using NEXORA.Application.Interfaces.ServiceInterfaces;
 
@@ -75,6 +76,35 @@ public class EmployeeController(IEmployeeService service):ControllerBase
                 success = false,
                 message = ex.Message
             });
+        }
+    }
+    
+    [HttpPut("{id}/update")]
+    public async Task<IActionResult> UpdateEmployee(
+        [FromRoute] Guid id,
+        [FromForm] EmployeeEditRequest request)
+    {
+        try
+        {
+            if(id!= request.EmployeeId) throw new Exception("Something went wrong");
+
+            var dto = new EmployeeUpdateDto
+            {
+                FullName = request.FullName,
+                EmployeeCode = request.EmployeeCode,
+                WorkEmail = request.WorkEmail,
+                PersonalEmail = request.PersonalEmail,
+                Gender = request.Gender,
+                Photo = request.Photo,
+                EmployeeId = request.EmployeeId,
+                Dob = request.Dob,
+            };
+            await service.Update(dto);
+            return Ok();
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
         }
     }
     

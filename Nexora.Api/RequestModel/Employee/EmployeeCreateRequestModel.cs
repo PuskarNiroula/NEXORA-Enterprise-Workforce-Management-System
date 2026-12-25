@@ -1,4 +1,4 @@
-namespace Nexora.Api.RequestModel;
+namespace Nexora.Api.RequestModel.Employee;
 
 public class EmployeeCreateRequestModel
 {

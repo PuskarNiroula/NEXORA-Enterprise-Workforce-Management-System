@@ -69,6 +69,48 @@ public class EmployeeService(
         throw new NotImplementedException();
     }
 
+    public async Task Update(EmployeeUpdateDto dto)
+    {
+
+        string? photoPath = null;
+        string? oldPhotoPath = null;
+        try
+        {
+            if (dto.Photo != null)
+            {
+                var employee = await employeeRepository.GetEmployeeById(dto.EmployeeId.ToString());
+                if (employee == null) throw new System.Exception("employee not found");
+                if (employee.Image != null)
+                {
+                    oldPhotoPath = employee.Image;
+                   
+                }
+
+
+                await using var fileStream = dto.Photo.OpenReadStream();
+                photoPath = await fileService.SaveFileAsync(
+                    fileStream,
+                    dto.Photo.FileName,
+                    "employee"
+                );
+                dto.PhotoPath = photoPath;
+            }
+
+            await employeeRepository.UpdateEmployee(dto);
+            if(oldPhotoPath!=null) await fileService.DeleteFileAsync(oldPhotoPath);
+        }
+        catch (System.Exception)
+        {
+            if (photoPath != null)
+            {
+                await fileService.DeleteFileAsync(photoPath);
+                
+            }
+
+            throw;
+        }
+    }
+    
     private async Task<User> CreateUser(EmployeeCreateDto employee)
     {
         var user = new User
@@ -87,6 +129,8 @@ public class EmployeeService(
 
         try
         {
+            
+            
             if (dto.Photo != null)
             {
                 await using var stream = dto.Photo.OpenReadStream();

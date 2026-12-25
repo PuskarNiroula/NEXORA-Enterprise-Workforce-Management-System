@@ -9,6 +9,7 @@ public interface IEmployeeRepository
     public Task<Employee?> GetEmployeeById(string employeeId);
     public Task<List<Employee>> GetEmployees();
     public Task<Employee?> GetEmployeeByUserId(string userId);
+    public Task UpdateEmployee(EmployeeUpdateDto employee);
     
     
 }

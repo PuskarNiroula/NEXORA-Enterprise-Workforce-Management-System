@@ -8,4 +8,5 @@ public interface IEmployeeService
     public Task<EmployeeDto> GetEmployeeById(string employeeId);
     public Task<List<EmployeeDto>> GetEmployees();
     public Task<EmployeeDto> GetEmployeeByUserId(string userId);
+    public Task Update(EmployeeUpdateDto dto);
 }

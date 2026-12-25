@@ -120,6 +120,18 @@ class="employee-preview-img" />
 
         if (hasError) return;
 
+        const confirmation = await Swal.fire({
+            title: "Are you sure?",
+            text: "Do you want to update this employee?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Yes, update",
+            cancelButtonText: "Cancel",
+            reverseButtons: true
+        });
+
+        if (!confirmation.isConfirmed) return;
+
         updateButton.disabled = true;
 
         try {
@@ -138,36 +150,51 @@ class="employee-preview-img" />
             }
 
             const response = await fetch(`/api/employee/${encodeURIComponent(employeeId)}/update`, {
-method: "PUT",
-    body: formData
-});
+                method: "PUT",
+                body: formData
+            });
 
-const result = await response.text();
+            const result = await response.text();
 
-if (!response.ok) {
-    throw new Error(result || "Failed to update employee.");
-}
+            if (!response.ok) {
+                throw new Error(result || "Failed to update employee.");
+            }
 
-formMessage.textContent = "Employee updated successfully.";
-formMessage.className = "form-message success";
+            formMessage.textContent = "Employee updated successfully.";
+            formMessage.className = "form-message success";
 
-} catch (error) {
-    formMessage.textContent = error.message;
-    formMessage.className = "form-message error";
-} finally {
-    updateButton.disabled = false;
-}
-});
+            await Swal.fire({
+                title: "Success!",
+                text: result || "Employee updated successfully.",
+                icon: "success",
+                confirmButtonText: "OK"
+            });
 
-function escapeHtml(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
+        } catch (error) {
+            formMessage.textContent = error.message;
+            formMessage.className = "form-message error";
 
-loadEmployee();
+            await Swal.fire({
+                title: "Update Failed!",
+                text: error.message,
+                icon: "error",
+                confirmButtonText: "OK"
+            });
+
+        } finally {
+            updateButton.disabled = false;
+        }
+    });
+
+    function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    loadEmployee();
 });
