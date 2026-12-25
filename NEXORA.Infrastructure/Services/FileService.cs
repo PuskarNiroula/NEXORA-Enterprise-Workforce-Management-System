@@ -3,8 +3,18 @@ using NEXORA.Application.Interfaces.ServiceInterfaces;
 
 namespace NEXORA.Infrastructure.Services;
 
-public class FileService(IWebHostEnvironment environment) : IFileService
+public class FileService : IFileService
 {
+    private readonly string _webRootPath;
+
+    public FileService(IWebHostEnvironment environment)
+    {
+        _webRootPath = environment.WebRootPath
+                      ?? Path.Combine(environment.ContentRootPath, "wwwroot");
+
+        Directory.CreateDirectory(_webRootPath);
+    }
+
     public async Task<string> SaveFileAsync(Stream file, string fileName, string folder)
     {
         var safeFolder = folder.Replace('\\', '/').Trim('/');
@@ -18,7 +28,7 @@ public class FileService(IWebHostEnvironment environment) : IFileService
         var savedFileName = $"{Guid.NewGuid()}{extension}";
 
         var uploadPath = Path.Combine(
-            environment.WebRootPath,
+            _webRootPath,
             safeFolder.Replace('/', Path.DirectorySeparatorChar)
         );
 
@@ -38,10 +48,10 @@ public class FileService(IWebHostEnvironment environment) : IFileService
         var relativePath = filePath.TrimStart('/', '\\');
 
         var fullPath = Path.GetFullPath(
-            Path.Combine(environment.WebRootPath, relativePath)
+            Path.Combine(_webRootPath, relativePath)
         );
 
-        var rootPath = Path.GetFullPath(environment.WebRootPath)
+        var rootPath = Path.GetFullPath(_webRootPath)
                        + Path.DirectorySeparatorChar;
 
         if (!fullPath.StartsWith(rootPath, StringComparison.OrdinalIgnoreCase))

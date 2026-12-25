@@ -53,7 +53,7 @@ public class EmployeeController(IEmployeeService service):ControllerBase
                 EmployeeCode = model.EmployeeCode,
                 WorkEmail = model.WorkEmail,
                 PersonalEmail = model.PersonalEmail,
-                Gender = model.Gender,
+                Gender = model.Gender!,
                 DepartmentId = model.DepartmentId,
                 DOB = model.DOB,
                 JoiningDate = model.JoiningDate,

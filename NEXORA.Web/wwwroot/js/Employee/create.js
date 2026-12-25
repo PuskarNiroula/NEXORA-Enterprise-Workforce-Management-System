@@ -139,7 +139,7 @@ employeeForm.addEventListener("submit", async function (e) {
             confirmButtonColor: "#2563eb"
         });
 
-        window.location.href = "/Employee/Index";
+        window.location.href = "/employees";
 
     } catch (error) {
         await Swal.fire({

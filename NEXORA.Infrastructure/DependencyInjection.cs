@@ -10,6 +10,7 @@ using NEXORA.Infrastructure.Data;
 using NEXORA.Infrastructure.Repository;
 using NEXORA.Infrastructure.Repository.UnitOfWork;
 using NEXORA.Infrastructure.Security;
+using NEXORA.Infrastructure.Services;
 
 namespace NEXORA.Infrastructure;
 
@@ -34,6 +35,7 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IPermissionService, PermissionService>();
         services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+        services.AddScoped<IFileService, FileService>();
 
         return services;
     }
