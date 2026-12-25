@@ -28,7 +28,7 @@ public class EmployeeRepository(ApplicationDbContext context):IEmployeeRepositor
 
     public async Task<Employee?> GetEmployeeById(string employeeId)
     {
-        return await context.Employees.FindAsync(employeeId);
+        return await context.Employees.FindAsync(Guid.Parse(employeeId));
     }
 
     public async Task<List<Employee>> GetEmployees()

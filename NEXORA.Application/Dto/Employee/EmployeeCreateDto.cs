@@ -16,5 +16,6 @@ public class EmployeeCreateDto
     public Guid? UserId { get; set; }
     
     public IFormFile? Photo { get; set; }
+    public string? PhotoPath { get; set; }
     
 }

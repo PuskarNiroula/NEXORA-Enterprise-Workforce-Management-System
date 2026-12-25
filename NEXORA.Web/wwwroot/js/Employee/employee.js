@@ -101,8 +101,7 @@ function renderEmployees(searchValue = "") {
         const department = employee.department ?? employee.Department ?? "";
         const photo = employee.photo ?? employee.Photo;
         const status = employee.status ?? employee.Status;
-
-        const isActive = Number(status) === 1;
+        
 
         const avatar = photo
             ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(name)}" class="employee-avatar-img" />`
@@ -132,36 +131,20 @@ function renderEmployees(searchValue = "") {
                         ${escapeHtml(department)}
                     </span>
 </td>
-
 <td>
-                    <span class="status-badge ${isActive ? "status-active" : "status-inactive"}">
-                        <span class="status-dot"></span>
-                        ${isActive ? "Active" : "Inactive"}
-                    </span>
+<span class="employee-status">${escapeHtml(status)}</span>
 </td>
+
 
 <td>
     <div class="employee-actions">
-        <a href="/Employee/Edit/${encodeURIComponent(id)}"
+        <a href="/employees/edit/${encodeURIComponent(id)}"
            class="btn-action btn-edit">
             <span>✎</span>
             Edit
         </a>
 
-        ${
-            isActive
-                ? `<button type="button"
-                                           class="btn-action btn-deactivate"
-                                           onclick="deactivateEmployee('${escapeHtml(id)}')">
-                                       Deactivate
-                                   </button>`
-                : `<button type="button"
-                                           class="btn-action btn-activate"
-                                           onclick="activateEmployee('${escapeHtml(id)}')">
-                                       Activate
-                                   </button>`
-        }
-    </div>
+</div>
 </td>
 </tr>
 `;
@@ -172,123 +155,7 @@ searchInput.addEventListener("input", function () {
     renderEmployees(this.value.trim());
 });
 
-async function activateEmployee(id) {
-    const result = await Swal.fire({
-        title: "Activate Employee?",
-        text: "Are you sure you want to activate this employee?",
-        icon: "question",
-        showCancelButton: true,
-        confirmButtonText: "Yes, Activate",
-        cancelButtonText: "Cancel",
-        confirmButtonColor: "#198754",
-        cancelButtonColor: "#6c757d"
-    });
 
-    if (!result.isConfirmed) return;
-
-    try {
-        Swal.fire({
-            title: "Activating...",
-            text: "Please wait.",
-            allowOutsideClick: false,
-            allowEscapeKey: false,
-            didOpen: () => Swal.showLoading()
-        });
-
-        const response = await fetch(
-            `${API_BASE_URL}${encodeURIComponent(id)}/activate`,
-            {
-                method: "PATCH",
-                headers: {
-                    "Accept": "application/json"
-                }
-            }
-        );
-
-        if (!response.ok) {
-            const error = await response.json().catch(() => null);
-            throw new Error(error?.message ?? "Unable to activate employee.");
-        }
-
-        await Swal.fire({
-            title: "Activated!",
-            text: "Employee has been activated successfully.",
-            icon: "success",
-            confirmButtonColor: "#198754"
-        });
-
-        await getEmployees();
-
-    } catch (error) {
-        console.error("Employee activation error:", error);
-
-        Swal.fire({
-            title: "Error!",
-            text: error.message || "Something went wrong.",
-            icon: "error",
-            confirmButtonColor: "#dc3545"
-        });
-    }
-}
-
-async function deactivateEmployee(id) {
-    const result = await Swal.fire({
-        title: "Deactivate Employee?",
-        text: "Are you sure you want to deactivate this employee?",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Yes, Deactivate",
-        cancelButtonText: "Cancel",
-        confirmButtonColor: "#dc3545",
-        cancelButtonColor: "#6c757d"
-    });
-
-    if (!result.isConfirmed) return;
-
-    try {
-        Swal.fire({
-            title: "Deactivating...",
-            text: "Please wait.",
-            allowOutsideClick: false,
-            allowEscapeKey: false,
-            didOpen: () => Swal.showLoading()
-        });
-
-        const response = await fetch(
-            `${API_BASE_URL}${encodeURIComponent(id)}/deactivate`,
-            {
-                method: "PATCH",
-                headers: {
-                    "Accept": "application/json"
-                }
-            }
-        );
-
-        if (!response.ok) {
-            const error = await response.json().catch(() => null);
-            throw new Error(error?.message ?? "Unable to deactivate employee.");
-        }
-
-        await Swal.fire({
-            title: "Deactivated!",
-            text: "Employee has been deactivated successfully.",
-            icon: "success",
-            confirmButtonColor: "#198754"
-        });
-
-        await getEmployees();
-
-    } catch (error) {
-        console.error("Employee deactivation error:", error);
-
-        Swal.fire({
-            title: "Error!",
-            text: error.message || "Something went wrong.",
-            icon: "error",
-            confirmButtonColor: "#dc3545"
-        });
-    }
-}
 
 function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({

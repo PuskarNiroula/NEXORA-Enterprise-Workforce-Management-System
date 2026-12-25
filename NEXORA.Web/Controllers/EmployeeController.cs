@@ -16,5 +16,11 @@ public class EmployeeController:Controller
     {
         return View();
     }
+
+    [HttpGet("edit/{id}")]
+    public ViewResult Edit(string id)
+    {
+        return View();
+    }
     
 }
