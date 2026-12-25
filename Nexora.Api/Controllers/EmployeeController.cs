@@ -9,6 +9,39 @@ namespace Nexora.Api.Controllers;
 public class EmployeeController(IEmployeeService service):ControllerBase
 {
 
+    [HttpGet]
+    public async Task<IActionResult> GetEmployees()
+    {
+        try
+        {
+            var employees = await service.GetEmployees();
+            return Ok(employees);
+
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetEmployee(string id)
+    {
+        try
+        {
+            var employee= await service.GetEmployeeById(id);
+            return Ok(employee);
+
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+            
+        }
+        
+    }
+
     [HttpPost("create")]
     public async Task<IActionResult> Create([FromForm] EmployeeCreateRequestModel model)
     {

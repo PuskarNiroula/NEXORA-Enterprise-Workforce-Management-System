@@ -3,10 +3,16 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace NEXORA.Controllers;
 [Authorize]
-[Route("/employee")]
+[Route("/employees")]
 public class EmployeeController:Controller
 {
+    [HttpGet("create")]
     public ViewResult Create()
+    {
+        return View();
+    }
+
+    public ViewResult Index()
     {
         return View();
     }

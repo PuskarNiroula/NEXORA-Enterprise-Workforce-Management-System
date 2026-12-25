@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using NEXORA.Application.Dto.Employee;
 using NEXORA.Application.Interfaces.RepositoryInterfaces;
 using NEXORA.Domain.Entities;
@@ -23,5 +24,20 @@ public class EmployeeRepository(ApplicationDbContext context):IEmployeeRepositor
         };
         
       await  context.Employees.AddAsync(employee);
+    }
+
+    public async Task<Employee?> GetEmployeeById(string employeeId)
+    {
+        return await context.Employees.FindAsync(employeeId);
+    }
+
+    public async Task<List<Employee>> GetEmployees()
+    {
+        return await context.Employees.Include(e=>e.Department).ToListAsync();
+    }
+
+    public async Task<Employee?> GetEmployeeByUserId(string userId)
+    {
+        return await context.Employees.Where(x => x.UserId==Guid.Parse(userId)).FirstOrDefaultAsync();
     }
 }

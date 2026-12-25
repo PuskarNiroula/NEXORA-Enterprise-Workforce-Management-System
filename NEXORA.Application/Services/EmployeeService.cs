@@ -26,6 +26,46 @@ public class EmployeeService(
         });
     }
 
+    public async Task<EmployeeDto> GetEmployeeById(string employeeId)
+    {
+       var employee = await employeeRepository.GetEmployeeById(employeeId);
+       if(employee == null) throw new System.Exception("employee not found");
+       return new EmployeeDto
+       {
+           FullName = employee.FullName,
+           EmployeeCode = employee.EmployeeCode,
+           WorkEmail = employee.WorkEmail,
+           PersonalEmail = employee.PersonalEmail,
+           DOB = employee.DOB,
+           Gender = employee.Gender!,
+           Photo = employee.Image,
+           Department = employee.Department?.Name??"null",
+       };
+    }
+
+    public async Task<List<EmployeeDto>> GetEmployees()
+    {
+        var employees = await employeeRepository.GetEmployees();
+        return employees.Select(employee => new EmployeeDto
+        {
+            FullName = employee.FullName,
+            EmployeeCode = employee.EmployeeCode,
+            WorkEmail = employee.WorkEmail,
+            PersonalEmail = employee.PersonalEmail,
+            DOB = employee.DOB,
+            Gender = employee.Gender!,
+            Photo = employee.Image,
+            Department = employee.Department?.Name??"null",
+            
+        }).ToList();
+
+    }
+
+    public Task<EmployeeDto> GetEmployeeByUserId(string userId)
+    {
+        throw new NotImplementedException();
+    }
+
     private async Task<User> CreateUser(EmployeeCreateDto employee)
     {
         var user = new User
