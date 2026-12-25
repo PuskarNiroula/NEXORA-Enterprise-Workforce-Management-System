@@ -33,6 +33,7 @@ public static class DependencyInjection
         services.AddScoped<IPermissionRepository,PermissionRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
         services.AddScoped<IPermissionService, PermissionService>();
+        services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 
         return services;
     }

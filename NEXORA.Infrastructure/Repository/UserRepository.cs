@@ -26,6 +26,12 @@ public class UserRepository(ApplicationDbContext context):IUserRepository
         return user ?? throw new UserNotFoundException();
     }
 
+    public async Task<User> CreateUser(User user)
+    {
+        await context.Users.AddAsync(user);
+        return user;
+    }
+
     public async Task<User?> GetUserByIdAsync(Guid id)
     {
         return await context.Users.FindAsync(id);

@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Nexora.Api.Authorization;
-using Nexora.Api.ViewModel;
+using Nexora.Api.ViewModel.Department;
 using NEXORA.Application.Dto.Department;
 using NEXORA.Application.Interfaces.ServiceInterfaces;
 using NEXORA.Domain.Constants.Permissions;
@@ -21,7 +21,7 @@ public class DepartmentController(IDepartmentService service) : ControllerBase
     {
         var departments = await service.GetAllDepartmentsAsync();
 
-        var vms = departments.Select(d => new DepartmentViewModel
+        var vms = departments.Select(d => new DepartmentWithStatusViewModel
         {
             DepartmentId = d.DepartmentId,
             Name = d.Name,
@@ -29,14 +29,32 @@ public class DepartmentController(IDepartmentService service) : ControllerBase
         }).ToList();
 
         return Ok(vms);
+    } 
+    [HttpGet("active")]
+
+    [HasPermission(DepartmentPermissions.View)]
+    public async Task<IActionResult> GetAllActive()
+    {
+        var departments = await service.GetAllActiveDepartmentsAsync();
+
+        var vms = departments.Select(d => new DepartmentViewModel
+        {
+            DepartmentId = d.DepartmentId,
+            Name = d.Name,
+        }).ToList();
+
+        return Ok(vms);
     }
+    
+    
+    
 
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(Guid id)
     {
         var department = await service.GetDepartmentByIdAsync(id);
 
-        var vm = new DepartmentViewModel
+        var vm = new DepartmentWithStatusViewModel
         {
             DepartmentId = department.DepartmentId,
             Name = department.Name,
