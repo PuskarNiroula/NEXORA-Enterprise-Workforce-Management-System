@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using NEXORA.Application.Dto.Employee;
 using NEXORA.Application.Interfaces.RepositoryInterfaces;
 using NEXORA.Domain.Entities;
+using NEXORA.Domain.Enums;
 using NEXORA.Infrastructure.Data;
 
 namespace NEXORA.Infrastructure.Repository.UnitOfWork;
@@ -17,6 +18,7 @@ public class EmployeeRepository(ApplicationDbContext context):IEmployeeRepositor
             WorkEmail = dto.WorkEmail,
             PersonalEmail = dto.PersonalEmail,
             DOB = dto.DOB,
+            EmploymentStatus = EmploymentStatus.Active,
             Gender = dto.Gender,
             JoiningDate = dto.JoiningDate,
             DepartmentId = Guid.Parse(dto.DepartmentId),
