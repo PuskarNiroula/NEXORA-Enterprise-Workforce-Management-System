@@ -321,14 +321,16 @@ namespace NEXORA.Infrastructure.Migrations
                         .HasDefaultValue(1)
                         .HasColumnName("status");
 
-                    b.Property<string>("TeamLead")
-                        .HasColumnType("nvarchar(max)")
+                    b.Property<Guid?>("TeamLead")
+                        .HasColumnType("uniqueidentifier")
                         .HasColumnName("team_lead");
 
                     b.HasKey("TeamId")
                         .HasName("team_id");
 
                     b.HasIndex("DepartmentId");
+
+                    b.HasIndex("TeamLead");
 
                     b.ToTable("team", (string)null);
                 });
@@ -596,9 +598,8 @@ namespace NEXORA.Infrastructure.Migrations
 
                     b.HasOne("NEXORA.Domain.Entities.Employee", "TeamLeadEmployee")
                         .WithMany()
-                        .HasForeignKey("DepartmentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .HasForeignKey("TeamLead")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Department");
 

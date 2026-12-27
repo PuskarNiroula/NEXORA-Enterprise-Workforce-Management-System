@@ -36,6 +36,7 @@ public static class DependencyInjection
         services.AddScoped<IPermissionService, PermissionService>();
         services.AddScoped<IEmployeeRepository, EmployeeRepository>();
         services.AddScoped<IFileService, FileService>();
+        services.AddScoped<ITeamMemberRepository, TeamMemberRepository>();
 
         return services;
     }

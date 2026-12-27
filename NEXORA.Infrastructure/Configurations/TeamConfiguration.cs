@@ -23,7 +23,7 @@ public class TeamConfiguration:IEntityTypeConfiguration<Team>
         
         builder.HasOne(e => e.TeamLeadEmployee)
             .WithMany()
-            .HasForeignKey(e=>e.DepartmentId)
+            .HasForeignKey(e=>e.TeamLead)
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

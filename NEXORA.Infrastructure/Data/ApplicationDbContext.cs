@@ -13,6 +13,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     public DbSet<Team> Teams { get; set; }
     public DbSet<Position> Positions { get; set; }
     public DbSet<Permission> Permissions => Set<Permission>();
+    public DbSet<TeamMember> TeamMembers{get;set;}
 
     public DbSet<RolePermissionDbModel> RolePermissions => Set<RolePermissionDbModel>();
 
