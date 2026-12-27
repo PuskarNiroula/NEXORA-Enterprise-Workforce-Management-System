@@ -321,6 +321,10 @@ namespace NEXORA.Infrastructure.Migrations
                         .HasDefaultValue(1)
                         .HasColumnName("status");
 
+                    b.Property<string>("TeamLead")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("team_lead");
+
                     b.HasKey("TeamId")
                         .HasName("team_id");
 
@@ -559,10 +563,18 @@ namespace NEXORA.Infrastructure.Migrations
                     b.HasOne("NEXORA.Domain.Entities.Department", "Department")
                         .WithMany()
                         .HasForeignKey("DepartmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("NEXORA.Domain.Entities.Employee", "TeamLeadEmployee")
+                        .WithMany()
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Department");
+
+                    b.Navigation("TeamLeadEmployee");
                 });
 
             modelBuilder.Entity("NEXORA.Infrastructure.Models.RolePermissionDbModel", b =>
