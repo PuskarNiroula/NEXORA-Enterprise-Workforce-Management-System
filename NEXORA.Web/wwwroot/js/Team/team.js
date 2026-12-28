@@ -134,7 +134,7 @@ function renderTeams(searchValue = "") {
             </button>
 
             <div class="action-dropdown-menu">
-                <a href="/team/manage"
+                <a href="/team/manage/${encodeURIComponent(id)}"
                    class="dropdown-item">
                     <span>⚙</span>
                     Manage Team

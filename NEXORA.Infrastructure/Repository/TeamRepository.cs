@@ -77,10 +77,9 @@ public class TeamRepository(ApplicationDbContext context) : ITeamRepository
 
     public async Task<Team> GetTeam(int teamId)
     {
-        return await context.Teams.
-                   Include(x=>x.Department)
-                   .FirstAsync(x => x.TeamId == teamId)??throw new KeyNotFoundException("Team not found"); 
-              
-        
+        return await context.Teams
+            .Include(team => team.Department)
+            .SingleOrDefaultAsync(team => team.TeamId == teamId)
+            ?? throw new KeyNotFoundException("Team not found.");
     }
 }

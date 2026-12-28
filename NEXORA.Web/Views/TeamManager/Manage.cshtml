@@ -1,0 +1,94 @@
+@{
+    ViewData["Title"] = "Manage Team";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Team.css" asp-append-version="true" />
+}
+
+<div id="teamManager" class="team-manager" data-team-id="@ViewData["TeamId"]">
+    <div class="team-manager-header">
+        <div>
+            <a class="team-manager-back" href="/team">← Back to Teams</a>
+            <h2 id="teamName">Loading team...</h2>
+            <p id="teamDetails">Loading team information...</p>
+        </div>
+        <div class="team-manager-actions">
+            <button type="button" class="team-button team-button-secondary" id="changeLeadButton" disabled>
+                Change Team Lead
+            </button>
+            <button type="button" class="team-button" id="addMemberButton" disabled>
+                Add Member
+            </button>
+        </div>
+    </div>
+
+    <section class="team-manager-card">
+        <div class="team-manager-card-header">
+            <div>
+                <h3>Team Members</h3>
+                <p>Manage members and the team lead.</p>
+            </div>
+            <span id="memberCount" class="team-member-count">0 members</span>
+        </div>
+
+        <div class="team-manager-table-wrap">
+            <table class="team-manager-table">
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Employee Name</th>
+                        <th>Email</th>
+                        <th>Team Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="teamMembersBody">
+                    <tr><td colspan="5" class="team-state">Loading team members...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <dialog id="addMemberDialog" class="team-dialog">
+        <form id="addMemberForm">
+            <div class="team-dialog-header">
+                <div>
+                    <h3 id="addMemberTitle">Add Member</h3>
+                    <p id="addMemberHint">Select an active employee to add to this team.</p>
+                </div>
+                <button type="button" class="team-dialog-close" data-close-dialog aria-label="Close">×</button>
+            </div>
+            <label for="availableEmployees">Employee</label>
+            <select id="availableEmployees" required>
+                <option value="">Loading employees...</option>
+            </select>
+            <div class="team-dialog-actions">
+                <button type="button" class="team-button team-button-secondary" data-close-dialog>Cancel</button>
+                <button type="submit" class="team-button" id="saveMemberButton">Add Member</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="changeLeadDialog" class="team-dialog">
+        <form id="changeLeadForm">
+            <div class="team-dialog-header">
+                <div>
+                    <h3 id="changeLeadTitle">Change Team Lead</h3>
+                    <p id="changeLeadHint">Select a current team member.</p>
+                </div>
+                <button type="button" class="team-dialog-close" data-close-dialog aria-label="Close">×</button>
+            </div>
+            <label for="teamLeadCandidates">New Team Lead</label>
+            <select id="teamLeadCandidates" required></select>
+            <div class="team-dialog-actions">
+                <button type="button" class="team-button team-button-secondary" data-close-dialog>Cancel</button>
+                <button type="submit" class="team-button">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+</div>
+
+@section Scripts {
+    <script src="~/js/Team/manage.js" asp-append-version="true"></script>
+}
