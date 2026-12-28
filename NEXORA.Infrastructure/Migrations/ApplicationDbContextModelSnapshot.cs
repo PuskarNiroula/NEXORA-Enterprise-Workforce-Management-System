@@ -321,12 +321,46 @@ namespace NEXORA.Infrastructure.Migrations
                         .HasDefaultValue(1)
                         .HasColumnName("status");
 
+                    b.Property<Guid?>("TeamLead")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("team_lead");
+
                     b.HasKey("TeamId")
                         .HasName("team_id");
 
                     b.HasIndex("DepartmentId");
 
+                    b.HasIndex("TeamLead");
+
                     b.ToTable("team", (string)null);
+                });
+
+            modelBuilder.Entity("NEXORA.Domain.Entities.TeamMember", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("team_member_id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<Guid>("MemberId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("member_id");
+
+                    b.Property<int>("TeamId")
+                        .HasColumnType("int")
+                        .HasColumnName("team_id");
+
+                    b.HasKey("Id")
+                        .HasName("team_member_id");
+
+                    b.HasIndex("MemberId")
+                        .IsUnique();
+
+                    b.HasIndex("TeamId");
+
+                    b.ToTable("team_members", (string)null);
                 });
 
             modelBuilder.Entity("NEXORA.Domain.Entities.User", b =>
@@ -559,10 +593,36 @@ namespace NEXORA.Infrastructure.Migrations
                     b.HasOne("NEXORA.Domain.Entities.Department", "Department")
                         .WithMany()
                         .HasForeignKey("DepartmentId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("NEXORA.Domain.Entities.Employee", "TeamLeadEmployee")
+                        .WithMany()
+                        .HasForeignKey("TeamLead")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Department");
+
+                    b.Navigation("TeamLeadEmployee");
+                });
+
+            modelBuilder.Entity("NEXORA.Domain.Entities.TeamMember", b =>
+                {
+                    b.HasOne("NEXORA.Domain.Entities.Employee", "Employee")
+                        .WithOne()
+                        .HasForeignKey("NEXORA.Domain.Entities.TeamMember", "MemberId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("NEXORA.Domain.Entities.Team", "Team")
+                        .WithMany()
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
+
+                    b.Navigation("Team");
                 });
 
             modelBuilder.Entity("NEXORA.Infrastructure.Models.RolePermissionDbModel", b =>

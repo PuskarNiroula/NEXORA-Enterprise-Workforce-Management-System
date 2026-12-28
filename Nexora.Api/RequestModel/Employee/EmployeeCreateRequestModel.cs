@@ -1,5 +1,6 @@
 namespace Nexora.Api.RequestModel.Employee;
 
+
 public class EmployeeCreateRequestModel
 {
     public string FullName { get; set; } = string.Empty;

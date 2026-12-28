@@ -123,30 +123,51 @@ function renderTeams(searchValue = "") {
                         ${isActive ? "Active" : "Inactive"}
                     </span>
                 </td>
+<td>
+    <div class="department-actions">
+        <div class="action-dropdown">
+            <button type="button"
+                    class="btn-action-dropdown"
+                    onclick="toggleActionDropdown(this)">
+                Actions
+                <span class="dropdown-arrow">⌄</span>
+            </button>
 
-                <td>
-                    <div class="department-actions">
-                        <a href="/Team/Edit/${encodeURIComponent(id)}"
-                           class="btn-action btn-edit">
-                            <span>✎</span>
-                            Edit
-                        </a>
+            <div class="action-dropdown-menu">
+                <a href="/team/manage/${encodeURIComponent(id)}"
+                   class="dropdown-item">
+                    <span>⚙</span>
+                    Manage Team
+                </a>
 
-                        ${
+                <a href="/Team/Edit/${encodeURIComponent(id)}"
+                   class="dropdown-item">
+                    <span>✎</span>
+                    Edit Team
+                </a>
+
+                <div class="dropdown-divider"></div>
+
+                ${
             isActive
                 ? `<button type="button"
-                                           class="btn-action btn-deactivate"
-                                           onclick="deactivateTeam('${escapeHtml(id)}')">
-                                       Deactivate
-                                   </button>`
+                                   class="dropdown-item dropdown-danger"
+                                   onclick="deactivateTeam('${escapeHtml(id)}')">
+                                <span>⊗</span>
+                                Deactivate
+                           </button>`
                 : `<button type="button"
-                                           class="btn-action btn-activate"
-                                           onclick="activateTeam('${escapeHtml(id)}')">
-                                       Activate
-                                   </button>`
+                                   class="dropdown-item dropdown-success"
+                                   onclick="activateTeam('${escapeHtml(id)}')">
+                                <span>✓</span>
+                                Activate
+                           </button>`
         }
-                    </div>
-                </td>
+            </div>
+        </div>
+    </div>
+</td>
+                
             </tr>
         `;
     }).join("");
@@ -285,3 +306,24 @@ function escapeHtml(value) {
 }
 
 document.addEventListener("DOMContentLoaded", getTeams);
+
+function toggleActionDropdown(button) {
+    const currentMenu = button.nextElementSibling;
+    const isOpen = currentMenu.classList.contains("show");
+
+    document.querySelectorAll(".action-dropdown-menu.show").forEach(menu => {
+        menu.classList.remove("show");
+    });
+
+    if (!isOpen) {
+        currentMenu.classList.add("show");
+    }
+}
+
+document.addEventListener("click", function (event) {
+    if (!event.target.closest(".action-dropdown")) {
+        document.querySelectorAll(".action-dropdown-menu.show").forEach(menu => {
+            menu.classList.remove("show");
+        });
+    }
+});

@@ -104,7 +104,7 @@ function renderEmployees(searchValue = "") {
         
 
         const avatar = photo
-            ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(name)}" class="employee-avatar-img" />`
+            ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(name)}" class="employee-image" />`
             : `<div class="employee-avatar">${escapeHtml(name.charAt(0).toUpperCase())}</div>`;
 
         return `

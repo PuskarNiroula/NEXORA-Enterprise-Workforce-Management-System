@@ -8,6 +8,8 @@ public class Team
     public string Name { get; set; } = string.Empty;
     public Guid DepartmentId { get; set; }
     public TeamStatusEnum Status { get; set; }
+    public Guid? TeamLead { get; set; }
 
     public Department Department { get; set; } = null!;
+    public Employee? TeamLeadEmployee { get; set; }
 }
